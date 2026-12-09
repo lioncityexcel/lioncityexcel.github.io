@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LionCity Leave</title>
+<script>
+  // Opened from the home-screen icon (?app=1): show nothing, go straight to the leave system.
+  if (/[?&]app=1/.test(location.search)) {
+    document.documentElement.style.background = '#ffffff';
+    document.write('<style>body{display:none}</style>');
+    location.replace('https://script.google.com/macros/s/AKfycbyvkv2ioopEr11zlbhIeun4Ime_Q465e12vAGgjuaQaCPTTsSlwgAUCVzf6lRukb_lH/exec');
+  }
+</script>
+<meta name="apple-mobile-web-app-title" content="LionCity Leave">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#f5f3ff;color:#1e1b4b;text-align:center}
+  .card{padding:32px 24px;max-width:340px}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 14px rgba(67,56,202,.25)}
+  h1{font-size:20px;margin:16px 0 6px;color:#4338ca}
+  p{font-size:14px;color:#6b7280;margin:0 0 20px}
+  a.btn{display:inline-block;background:#4338ca;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="icon-512.png" alt="LionCity Leave">
+  <h1>LionCity Leave System</h1>
+  <p id="msg"></p>
+  <a class="btn" id="go" href="https://script.google.com/macros/s/AKfycbyvkv2ioopEr11zlbhIeun4Ime_Q465e12vAGgjuaQaCPTTsSlwgAUCVzf6lRukb_lH/exec">Open LionCity Leave</a>
+  <p id="tip" style="display:none;margin-top:22px">To put this on your phone: <b>iPhone</b> – tap Share, then <b>Add to Home Screen</b>. <b>Android</b> – tap ⋮, then <b>Add to Home screen</b>.</p>
+</div>
+<script>
+  var go = document.getElementById('go').href;
+  if (!/[?&]app=1/.test(location.search)) {
+    // Opened from the email link: stay here so staff can add it to the home screen.
+    // The saved shortcut will carry ?app=1, so tapping it opens the system directly.
+    try { history.replaceState(null, '', location.pathname + '?app=1'); } catch (e) {}
+    document.getElementById('msg').textContent = 'Add this page to your home screen to get the LionCity Leave icon.';
+    document.getElementById('tip').style.display = 'block';
+  }
+</script>
+</body>
+</html>
