@@ -6,7 +6,10 @@
 <title>LionCity Leave</title>
 <script>
   // Opened from the home-screen icon (?app=1): show nothing, go straight to the leave system.
-  if (/[?&]app=1/.test(location.search)) {
+  var ua = navigator.userAgent;
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // From the home-screen icon (?app=1), or on a computer: show nothing, go straight to the leave system.
+  if (/[?&]app=1/.test(location.search) || !isPhone) {
     document.documentElement.style.background = '#ffffff';
     document.write('<style>body{display:none}</style>');
     location.replace('https://script.google.com/macros/s/AKfycbyvkv2ioopEr11zlbhIeun4Ime_Q465e12vAGgjuaQaCPTTsSlwgAUCVzf6lRukb_lH/exec');
@@ -35,11 +38,11 @@
 </div>
 <script>
   var go = document.getElementById('go').href;
-  if (!/[?&]app=1/.test(location.search)) {
+  if (!/[?&]app=1/.test(location.search) && isPhone) {
     // Opened from the email link: stay here so staff can add it to the home screen.
     // The saved shortcut will carry ?app=1, so tapping it opens the system directly.
     try { history.replaceState(null, '', location.pathname + '?app=1'); } catch (e) {}
-    document.getElementById('msg').textContent = 'Add this page to your home screen to get the LionCity Leave icon.';
+    document.getElementById('msg').textContent = 'Tap the button to open the system, or add this page to your home screen first to get the LionCity Leave icon.';
     document.getElementById('tip').style.display = 'block';
   }
 </script>
